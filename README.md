@@ -2,7 +2,7 @@
 
 A responsive single-page dashboard for monitoring live crowd occupancy, footfall, dwell time and demographics, with real-time Socket.IO alerts. Built for the Kloudspot Frontend Software Engineer assessment.
 
-**Live demo:** _add your deployed URL here_
+**Live demo:** https://gleeful-praline-d65800.netlify.app
 
 ## Features
 
