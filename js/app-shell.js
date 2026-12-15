@@ -12,8 +12,8 @@ function route(){
 }
 addEventListener('hashchange',route);
 function loginView(){
-  $('#app').innerHTML=`<div class="login"><h1>Welcome to the Crowd Management System</h1>
-  <form class="lcard" id="lf" novalidate><div class="lhead">${LOGO}</div><div class="lbody">
+  $('#app').innerHTML=`<div class="login"><h1>Welcome to the<br>Crowd Management System</h1>
+  <form class="lcard" id="lf" novalidate><div class="lhead" role="img" aria-label="Kloudspot"></div><div class="lbody">
   <label class="fl"><span>Log In *</span><input id="em" autocomplete="username"></label>
   <label class="fl"><span>Password *</span><input id="pw" type="password" autocomplete="current-password"><button type="button" id="tg" aria-label="Show password" aria-pressed="false">${I(ICON.eye)}</button></label>
   <p class="err" id="err" role="alert"></p><button class="btn" id="go">Login</button><button class="lnk" type="button" id="dm">Explore with demo data</button></div></form></div>`;

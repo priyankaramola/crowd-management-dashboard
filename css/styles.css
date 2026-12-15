@@ -9,9 +9,9 @@ svg{display:block}
 .logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:20px;color:#fff;letter-spacing:-.02em}
 /* login */
 .login{min-height:100vh;display:flex;align-items:center;justify-content:space-between;gap:32px;padding:5vw;background:var(--hero,linear-gradient(transparent,transparent)),radial-gradient(ellipse at 25% 0,#5A6767 0,transparent 55%),radial-gradient(ellipse at 80% 5%,#4E5A5A 0,transparent 45%),#242B2C;background-size:cover}
-.login h1{color:#fff;font-size:clamp(26px,3.2vw,36px);font-weight:500;line-height:1.25;max-width:14ch}
+.login h1{color:#fff;font-size:clamp(26px,3.2vw,36px);font-weight:500;line-height:1.25}
 .lcard{width:100%;max-width:340px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 20px 50px #0006}
-.lhead{height:100px;display:grid;place-items:center;background:linear-gradient(135deg,#0B5D58,#0F7A72)}
+.lhead{height:100px;background:url(../assets/login-card-header.png) center/cover no-repeat,#0B5D58}
 .lbody{padding:22px;display:grid;gap:16px}
 .fl{position:relative;display:flex;border:1px solid #DDE1E3;border-radius:6px}
 .fl:focus-within{border-color:var(--teal)}
@@ -31,7 +31,9 @@ svg{display:block}
 .ni.on{background:#ffffff2e}
 .ni.on::before{content:'';position:absolute;inset-inline-start:-12px;top:12%;height:76%;width:5px;background:#fff;border-radius:3px}
 .side .sp{flex:1}
-.col .side{width:68px}.col .side .lt,.col .logo span{display:none}
+.col .side{width:68px}.col .side .lt{display:none}
+.logo img{display:block;height:34px;width:auto;max-width:none}
+.col .logo{width:34px;overflow:hidden}.col .side .top{flex-direction:column;gap:12px}
 .main{flex:1;min-width:0}
 .bar{background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:12px 24px;position:sticky;top:0;z-index:10}
 .bar .ttl{font-size:18px;font-weight:500;padding-inline-end:16px;border-inline-end:1px solid #C9CED1}
@@ -97,3 +99,6 @@ td{padding:13px 22px;border-top:1px solid var(--line);color:#4C575D;white-space:
  .login{flex-direction:column;align-items:stretch;justify-content:center}.login h1{max-width:none}.lcard{max-width:none}}
 @media(max-width:520px){.two{grid-template-columns:1fr;gap:14px}.m+.m{border:0;padding:0}.pill{display:none}}
 @media(prefers-reduced-motion:reduce){.side{transition:none}}
+
+/* login page background photo with a dark overlay so the heading stays readable */
+.login{--hero:linear-gradient(rgba(15,20,20,.62),rgba(15,20,20,.62)),url(../assets/login-bg.jpg);background-position:center}

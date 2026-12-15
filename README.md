@@ -2,7 +2,7 @@
 
 A responsive single-page dashboard for monitoring live crowd occupancy, footfall, dwell time and demographics, with real-time Socket.IO alerts. Built for the Kloudspot Frontend Software Engineer assessment.
 
-**Live demo:** https://gleeful-praline-d65800.netlify.app
+**Live demo:** _add your deployed URL here_
 
 ## Features
 
@@ -37,6 +37,7 @@ After logging in, click **Start simulation** so the backend generates data and l
 
 ```
 index.html          page shell and script loading order
+assets/             Kloudspot logo, login card header and login background photo
 css/styles.css      all styles (responsive, RTL-aware)
 js/config.js        API base URL, endpoint paths, request-body builders
 js/utils.js         helpers, icons, app state
@@ -60,6 +61,20 @@ Everything that depends on the backend contract lives in `js/config.js`:
 - Socket events listened for are defined in `CFG.events`.
 - Errors from the API are read from `errorMessage`, `message` or `error`.
 - Tokens are held in `sessionStorage` and never logged.
+
+## Real-time (Socket.IO) implementation notes
+
+All live behaviour is in `js/realtime.js`; event names and connection options are in `js/config.js`.
+
+- **One connection per session.** It opens once after authentication, stays open while navigating between Overview and Crowd Entries (so alerts are never missed), and is closed on logout.
+- **Handshake.** The client connects to the API origin with the JWT sent in the Socket.IO `auth` payload (also as a `query` fallback for servers that read it there). Transports are `websocket` first, with long-polling as a fallback.
+- **Events.**
+  - `alert`: one entry or exit in a zone, carrying action, zone, site and severity. The handler normalises the payload and prepends it to an in-memory list (capped at 40), raises the bell's unread dot, and re-renders the drawer if it is open. Severity maps to High, Medium or Low badges.
+  - Live occupancy: updates the headline number immediately and appends a point to the occupancy chart, so the LIVE marker moves with the data. The chart keeps at most 500 points. Updates are applied only while viewing today, so a past date is never overwritten by live data.
+- **No polling.** Metrics come from REST on page load or date change, and live changes arrive only through the socket.
+- **Connection state.** The top bar shows Live, Reconnecting or Offline from the `connect`, `disconnect` and `connect_error` events. Reconnection uses Socket.IO's built-in exponential backoff.
+- **Safety.** Every payload field is passed through a tolerant picker and HTML-escaped before rendering, and the token is never logged.
+- **Easy to adjust.** If the backend's event names differ, change `CFG.events` in `js/config.js`; no other code needs to change.
 
 ## Demo data
 

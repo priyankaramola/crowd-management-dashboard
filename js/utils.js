@@ -17,7 +17,7 @@ const ICON={home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',ent:'<rect x=
   pin:'<path d="M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',bell:'<path d="M6 16V11a6 6 0 1112 0v5l2 2H4zM10 21h4"/>',
   cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   x:'<path d="M6 6l12 12M18 6L6 18"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',prev:'<path d="M15 6l-6 6 6 6"/>',next:'<path d="M9 6l6 6-6 6"/>'};
-const LOGO=`<span class="logo"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round"><path d="M14 3a9 9 0 00-9 9c0 5 4 8 9 13 0-3 .5-4 3-5a9 9 0 00-3-17z"/><circle cx="14" cy="12" r="2.500" fill="#fff"/></svg><span>kloudspot</span></span>`;
+const LOGO=`<span class="logo"><img src="assets/logo-white.png" alt="Kloudspot" width="127" height="40"></span>`;
 const S={token:sessionStorage.getItem('cms_token'),demo:sessionStorage.getItem('cms_demo')==='1',alerts:[],unread:0,day:dayStart(),siteId:null};
 let charts=[],view=null;
 const isToday=()=>S.day===dayStart();
