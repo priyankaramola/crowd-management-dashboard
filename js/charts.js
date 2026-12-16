@@ -7,8 +7,8 @@ const centerPlug={id:'ctr',afterDraw(c){const m=c.getDatasetMeta(0).data[0];if(!
 const fillOf=c=>ctx=>{const a=ctx.chart.chartArea;if(!a)return c+'22';const g=ctx.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,c+'55');g.addColorStop(1,c+'08');return g};
 function area(el,labels,sets,live){
   const c=new Chart(el,{type:'line',plugins:[livePlug],data:{labels,datasets:sets.map(s=>({label:s.l,data:s.d,borderColor:s.c,backgroundColor:fillOf(s.c),fill:true,tension:.35,pointRadius:0,borderWidth:1.5}))},
-    options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:live?6:0}},interaction:{mode:'index',intersect:false},
-      plugins:{legend:{display:sets.length>0&&!live||sets.length>1,position:'top',align:'end',labels:{usePointStyle:true,boxWidth:7}}},
-      scales:{x:{grid:{color:'#E9ECEE',borderDash:[3,3]},ticks:{maxTicksLimit:10},title:{display:true,text:'Time'}},y:{beginAtZero:true,grid:{color:'#E9ECEE'},ticks:{precision:0},title:{display:true,text:'Count'}}}}});
+    options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:live?6:0,right:live?22:0}},interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:true,position:'top',align:'end',labels:{usePointStyle:true,pointStyle:'circle',boxWidth:7,boxHeight:7,color:'#6B7780',generateLabels:ch=>ch.data.datasets.map((d,i)=>({text:d.label,fillStyle:d.borderColor,strokeStyle:d.borderColor,lineWidth:0,pointStyle:'circle',hidden:!ch.isDatasetVisible(i),datasetIndex:i}))}}},
+      scales:{x:{grid:{color:'#E9ECEE',borderDash:[3,3]},ticks:{maxTicksLimit:10},title:{display:true,text:'Time'}},y:{beginAtZero:true,grid:{color:'#E9ECEE',borderDash:[3,3]},ticks:{precision:0},title:{display:true,text:'Count'}}}}});
   c.$live=!!live;charts.push(c);return c;
 }

@@ -52,11 +52,11 @@ function shell(){
 async function loadSites(){
   try{
     const a=unwrap(await api('sites')),list=Array.isArray(a)?a:pick(a,'sites','items','records','data')||[];
-    const l=list.map(x=>({id:pick(x,'siteId','id','_id'),name:pick(x,'name','siteName','title')})).filter(x=>x.id!=null);
+    const l=list.map(x=>({id:pick(x,'siteId','id','_id'),name:pick(x,'name','siteName','title'),tz:okTz(pick(x,'timezone','tz'))})).filter(x=>x.id!=null);
     if(!l.length)throw new Error('the site list came back empty');
     const sel=$('#site');sel.innerHTML=l.map(x=>`<option value="${esc(x.id)}">${esc(x.name||x.id)}</option>`).join('');
-    S.siteId=l.some(x=>x.id===S.siteId)?S.siteId:l[0].id;sel.value=S.siteId;S.siteError=null;
-    sel.onchange=()=>{S.siteId=sel.value;route()};
+    S.siteId=l.some(x=>x.id===S.siteId)?S.siteId:l[0].id;sel.value=S.siteId;S.siteError=null;S.tz=(l.find(x=>x.id===S.siteId)||{}).tz||null;
+    sel.onchange=()=>{S.siteId=sel.value;S.tz=(l.find(x=>x.id===S.siteId)||{}).tz||null;route()};
   }catch(e){S.siteError=e.message;const sel=$('#site');if(sel)sel.innerHTML='<option>No site</option>'}
 }
 /* Analytics calls need a valid siteId; show a clear message instead of sending a bad request. */

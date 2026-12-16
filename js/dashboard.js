@@ -12,7 +12,7 @@ function dashView(){
   <div class="m"><h3>${isToday()?"Today's Footfall":'Footfall'}</h3><div class="big" id="ff">—</div><div id="ffd"></div></div></div>
   <div class="card"><h3>Avg Dwell Time</h3><div class="big" id="dw">—</div><div id="dwd"></div></div></div>
   <div class="card" style="margin-top:16px"><h3>Overall Occupancy</h3><div class="chart"><canvas id="c1" role="img" aria-label="Overall occupancy over time"></canvas></div></div>
-  <h2>Demographics</h2><div class="row2"><div class="card"><h3>Chart of Demographics</h3><div class="chart"><canvas id="c3" role="img" aria-label="Gender split"></canvas></div></div>
+  <h2>Demographics</h2><div class="row2"><div class="card"><h3>Chart of Demographics</h3><div class="chart donut"><canvas id="c3" role="img" aria-label="Gender split"></canvas></div><ul class="dleg" id="dg"></ul></div>
   <div class="card"><h3>Demographics Analysis</h3><div class="chart"><canvas id="c2" role="img" aria-label="Male and female visitors over time"></canvas></div></div></div>`;
   wireDate(dashView);load();
 }
@@ -31,8 +31,11 @@ async function load(){
     if(S.live==null&&s.length)S.live=s.at(-1).v;if(S.live!=null)setOcc()}
   else if(S.live!=null)setOcc();
   if(ok(dm)){const s=series(dm.value),d=unwrap(dm.value);
-    area($('#c2'),s.map(p=>hm(p.t)),[{l:'Male',d:s.map(p=>p.m),c:'#6FAAA6'},{l:'Female',d:s.map(p=>p.f),c:'#A9DAD5'}]);
+    area($('#c2'),s.map(p=>hm(p.t)),[{l:'Male',d:s.map(p=>p.m),c:'#7FB3B0'},{l:'Female',d:s.map(p=>p.f),c:'#B2DEDA'}]);
     const m=num(pick(d,'male','maleCount')??s.reduce((a,p)=>a+p.m,0)),f=num(pick(d,'female','femaleCount')??s.reduce((a,p)=>a+p.f,0)),tot=m+f||1;
-    charts.push(new Chart($('#c3'),{type:'doughnut',plugins:[centerPlug],data:{labels:[`Male ${Math.round(m/tot*100)}%`,`Female ${Math.round(f/tot*100)}%`],datasets:[{data:[m,f],backgroundColor:['#7FB3B0','#B7E0DC'],borderWidth:0}]},
-      options:{responsive:true,maintainAspectRatio:false,cutout:'72%',plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:7}}}}}))}
+    const pm=Math.round(m/tot*100),pf=m+f?100-pm:0;
+    charts.push(new Chart($('#c3'),{type:'doughnut',plugins:[centerPlug],data:{labels:['Male','Female'],datasets:[{data:[m,f],backgroundColor:['#7FB3B0','#B7E0DC'],borderWidth:0,borderRadius:10,spacing:3}]},
+      options:{responsive:true,maintainAspectRatio:false,cutout:'70%',plugins:{legend:{display:false}}}}));
+    $('#dg').innerHTML=`<li><span class="pi" style="color:#7FB3B0">${PERSON.m}</span><b>${pm}%</b> Males</li><li><span class="pi" style="color:#B7E0DC">${PERSON.f}</span><b>${pf}%</b> Females</li>`;
+  }
 }

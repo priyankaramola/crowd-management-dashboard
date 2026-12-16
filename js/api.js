@@ -10,4 +10,4 @@ async function api(key,body){
 }
 const scalar=(j,...k)=>{const d=unwrap(j);return typeof d==='object'&&d?num(pick(d,...k,'value','count','total')):num(d)};
 const series=j=>{const d=unwrap(j),a=Array.isArray(d)?d:pick(d,'series','buckets','points','items','timeline')||[];
-  return a.map(p=>({t:ts(pick(p,'time','timestamp','ts','bucket','hour','date','t')),v:num(pick(p,'count','occupancy','value','total','v')),m:num(pick(p,'male','maleCount','Male')),f:num(pick(p,'female','femaleCount','Female'))}))};
+  return a.map(p=>({t:ts(pick(p,'utc','time','timestamp','ts','bucket','hour','date','t')),v:num(pick(p,'avg','average','count','occupancy','value','total','v')),m:num(pick(p,'male','maleCount','Male')),f:num(pick(p,'female','femaleCount','Female'))}))};

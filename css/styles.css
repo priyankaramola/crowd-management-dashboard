@@ -102,3 +102,10 @@ td{padding:13px 22px;border-top:1px solid var(--line);color:#4C575D;white-space:
 
 /* login page background photo with a dark overlay so the heading stays readable */
 .login{--hero:linear-gradient(rgba(15,20,20,.62),rgba(15,20,20,.62)),url(../assets/login-bg.jpg);background-position:center}
+
+/* demographics donut + icon legend (as in the Figma) */
+.chart.donut{height:210px}
+.dleg{list-style:none;margin:6px 0 0;padding:0 8px;display:grid;gap:8px}
+.dleg li{display:flex;align-items:center;gap:10px}
+.dleg .pi{display:grid;place-items:center;width:22px}
+.dleg b{font-weight:500}
