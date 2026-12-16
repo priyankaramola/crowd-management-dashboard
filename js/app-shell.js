@@ -33,7 +33,7 @@ function shell(){
   <a class="ni" href="#/dashboard">${I(ICON.home)}<span class="lt">Overview</span></a><a class="ni" href="#/entries">${I(ICON.ent)}<span class="lt">Crowd Entries</span></a>
   <div class="sp"></div><button class="ni" id="so">${I(ICON.out)}<span class="lt">Logout</span></button></aside>
   <div class="main"><header class="bar"><button class="mm" id="mm" aria-label="Open menu">${I(ICON.menu)}</button><h2 class="ttl" style="margin:0">Crowd Solutions</h2>
-  <label class="sel">${I(ICON.pin,'style="width:16px;height:16px"')}<select id="site" aria-label="Site"><option>Avenue Mall</option></select></label><span class="sp2"></span>
+  <label class="sel">${I(ICON.pin,'style="width:16px;height:16px"')}<select id="site" aria-label="Site"><option>Loading…</option></select></label><span class="sp2"></span>
   <button class="btn sm" id="sim" data-on="0" style="width:auto">Start simulation</button><span class="pill" id="st"><i></i><span>Connecting</span></span>
   <div class="lang" role="group" aria-label="Language"><button class="on" data-l="ltr">En</button><button data-l="rtl" lang="ar">ع</button></div>
   <button class="bell" id="bl" aria-label="Open alerts">${I(ICON.bell)}<b class="hide" id="bd"></b></button><div class="av" aria-hidden="true">U</div></header>
@@ -48,7 +48,21 @@ function shell(){
   document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{document.documentElement.dir=b.dataset.l;document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x===b))});
   $('.main').addEventListener('click',()=>$('#app').classList.remove('open'));
 }
-async function loadSites(){try{const a=unwrap(await api('sites')),l=Array.isArray(a)?a:[];if(!l.length)return;const sel=$('#site');
-  sel.innerHTML=l.map(x=>`<option value="${esc(x.siteId)}">${esc(x.name)}</option>`).join('');S.siteId=l.some(x=>x.siteId===S.siteId)?S.siteId:l[0].siteId;sel.value=S.siteId;
-  sel.onchange=()=>{S.siteId=sel.value;route()}}catch(e){}}
+/* Load the site list and pick a default site. Accepts a plain array or a wrapped list, and ids named siteId / id / _id. */
+async function loadSites(){
+  try{
+    const a=unwrap(await api('sites')),list=Array.isArray(a)?a:pick(a,'sites','items','records','data')||[];
+    const l=list.map(x=>({id:pick(x,'siteId','id','_id'),name:pick(x,'name','siteName','title')})).filter(x=>x.id!=null);
+    if(!l.length)throw new Error('the site list came back empty');
+    const sel=$('#site');sel.innerHTML=l.map(x=>`<option value="${esc(x.id)}">${esc(x.name||x.id)}</option>`).join('');
+    S.siteId=l.some(x=>x.id===S.siteId)?S.siteId:l[0].id;sel.value=S.siteId;S.siteError=null;
+    sel.onchange=()=>{S.siteId=sel.value;route()};
+  }catch(e){S.siteError=e.message;const sel=$('#site');if(sel)sel.innerHTML='<option>No site</option>'}
+}
+/* Analytics calls need a valid siteId; show a clear message instead of sending a bad request. */
+function siteMissing(){
+  if(S.siteId)return false;const b=$('#bn');
+  if(b)b.innerHTML=`<div class="banner" role="alert">Could not load the site list${S.siteError?' ('+esc(S.siteError)+')':''}, so no data can be shown. Reload to try again.</div>`;
+  return true;
+}
 const status=(on,t)=>{const p=$('#st');if(!p)return;p.classList.toggle('on',on);p.lastElementChild.textContent=t};

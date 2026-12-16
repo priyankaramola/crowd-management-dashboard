@@ -17,6 +17,7 @@ function dashView(){
   wireDate(dashView);load();
 }
 async function load(){
+  if(siteMissing())return;
   const t=CFG.rangeBody(rng()),y=CFG.rangeBody(rng(1));
   const [ff,ffy,dw,dwy,oc,ocy,dm]=await Promise.allSettled([api('footfall',t),api('footfall',y),api('dwell',t),api('dwell',y),api('occupancy',t),api('occupancy',y),api('demographics',t)]);
   if(!$('#ff'))return;

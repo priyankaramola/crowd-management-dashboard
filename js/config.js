@@ -8,5 +8,5 @@ const CFG={
   pageSize:10,
   loginBody:(email,password)=>({email,password}),
   rangeBody:r=>({fromUtc:r.from,toUtc:r.to,siteId:S.siteId}),
-  entriesBody:(page,r)=>({page,limit:CFG.pageSize,fromUtc:r.from,toUtc:r.to,siteId:S.siteId})
+  entriesBody:(page,r)=>({siteId:S.siteId,fromUtc:r.from,toUtc:r.to,pageNumber:page,pageSize:CFG.pageSize})
 };
